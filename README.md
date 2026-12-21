@@ -6,7 +6,7 @@
 
 | 文件 / 目录 | 作用 |
 |---|---|
-| `start-iot-usb-vm.sh` | 启动 Ubuntu VM（默认 `8 vCPU` / `8192 MiB RAM` / SSH 端口 `2229`） |
+| `start-iot-usb-vm.sh` | 启动 Ubuntu VM（默认 `8 vCPU` / `10240 MiB RAM` / SSH 端口 `2229`） |
 | `snapshot.sh` | 快照管理（存档 / 读档 / 一键恢复出厂） |
 | `install-iot-usb-vm.sh` | 仅在 `iot-ubuntu-cloud-vm/` 不存在时从零下载镜像建新 VM（平时无需再跑） |
 | `iot-ubuntu-cloud-vm/` | VM 磁盘（`ubuntu-disk.qcow2`）、配置与缓存的官方裸镜像 |
@@ -91,6 +91,11 @@ sudo poweroff
 - **VirtualBox 报 `can't operate in VMX root mode`**（在 VM 内卸载冲突的 KVM 模块）：
   ```bash
   sudo modprobe -r kvm_intel 2>/dev/null || sudo modprobe -r kvm_amd 2>/dev/null || true
+  ```
+- **修改已有 VM 的内存**（已安装过的 VM 会优先读取 `iot-ubuntu-cloud-vm/ram-mb`）：
+  ```bash
+  echo 10240 > iot-ubuntu-cloud-vm/ram-mb        # 永久修改（关机后重启生效）
+  IOT_VM_RAM_MB=10240 bash start-iot-usb-vm.sh   # 仅本次启动覆盖
   ```
 - **从宿主机浏览器访问 VM 里的 GitLab（8180 端口）**：
   ```bash

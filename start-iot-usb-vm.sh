@@ -5,7 +5,7 @@ VM_DIR="${IOT_VM_DIR:-$SCRIPT_DIR/iot-ubuntu-cloud-vm}"
 USB_MOUNT="${IOT_USB_MOUNT:-$(findmnt -no TARGET --target "$SCRIPT_DIR" 2>/dev/null || df -P "$SCRIPT_DIR" | awk 'NR==2 {print $6}')}"
 DISK="$VM_DIR/ubuntu-disk.qcow2"
 SEED="$VM_DIR/seed.iso"
-RAM_MB="${IOT_VM_RAM_MB:-$(cat "$VM_DIR/ram-mb" 2>/dev/null || echo 8192)}"
+RAM_MB="${IOT_VM_RAM_MB:-$(cat "$VM_DIR/ram-mb" 2>/dev/null || echo 10240)}"
 CPUS="${IOT_VM_CPUS:-$(cat "$VM_DIR/cpus" 2>/dev/null || echo 8)}"
 SSH_PORT="${IOT_SSH_PORT:-$(cat "$VM_DIR/ssh-port" 2>/dev/null || echo 2229)}"
 command -v qemu-system-x86_64 >/dev/null || { echo 'QEMU missing' >&2; exit 1; }

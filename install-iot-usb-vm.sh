@@ -7,7 +7,7 @@ USB_MOUNT="${IOT_USB_MOUNT:-$(findmnt -no TARGET --target "$SCRIPT_DIR" 2>/dev/n
 PUBKEY="${IOT_SSH_PUBLIC_KEY:-$HOME/.ssh/id_ed25519.pub}"
 IMAGE_URL='https://cloud-images.ubuntu.com/releases/noble/release'
 IMAGE_NAME='ubuntu-24.04-server-cloudimg-amd64.img'
-VM_RAM_MB="${IOT_VM_RAM_MB:-8192}"
+VM_RAM_MB="${IOT_VM_RAM_MB:-10240}"
 VM_CPUS="${IOT_VM_CPUS:-8}"
 SSH_PORT="${IOT_SSH_PORT:-2229}"
 
@@ -31,7 +31,9 @@ FS_TYPE="$(findmnt -no FSTYPE --target "$USB_MOUNT")"
 FREE_KB="$(df -Pk "$USB_MOUNT" | awk 'NR==2 {print $4}')"
 (( FREE_KB >= 45 * 1024 * 1024 )) || fail 'Require at least 45 GiB free on USB before installation.'
 HOST_MEM_KB="$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)"
-(( HOST_MEM_KB >= (VM_RAM_MB + 2048) * 1024 )) || fail 'Not enough available host memory; lower IOT_VM_RAM_MB or free memory.'
+if (( HOST_MEM_KB < (VM_RAM_MB + 2048) * 1024 )); then
+  printf 'WARNING: Available host memory (%s MiB) is low for VM_RAM_MB=%s MiB; consider freeing memory or lowering IOT_VM_RAM_MB before starting the VM.\n' "$((HOST_MEM_KB / 1024))" "$VM_RAM_MB" >&2
+fi
 
 if command -v cloud-localds >/dev/null 2>&1; then
   SEED_TOOL=cloud-localds
