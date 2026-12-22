@@ -85,6 +85,9 @@ runcmd:
       apt-get update
       DEBIAN_FRONTEND=noninteractive apt-get install -y vagrant
       usermod -aG vboxusers iot || true
+      FISH_PATH="$(command -v fish)"
+      test -x "$FISH_PATH"
+      usermod -s "$FISH_PATH" iot
 EOF
   } > "$VM_DIR/seed/user-data"
 
