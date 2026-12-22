@@ -72,6 +72,7 @@ packages:
   - git
   - curl
   - wget
+  - fish
   - gnupg
   - lsb-release
   - ca-certificates
