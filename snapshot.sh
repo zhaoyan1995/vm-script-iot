@@ -71,6 +71,8 @@ packages:
   - lsb-release
   - ca-certificates
   - python3-venv
+  - python3-pip
+  - python3-pytest
   - jq
   - qemu-guest-agent
   - virtualbox
